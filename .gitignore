@@ -1,0 +1,35 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+
+# Environments
+.venv/
+env/
+venv/
+.env
+12_chatbot_ui/
+13 LangSmith/
+
+# Distribution / packaging
+build/
+develop-eggs/
+dist/
+eggs/
+.eggs/
+*.egg-info/
+*.egg
+
+# Editors and IDEs
+.idea/
+.vscode/
+*.swp
+
+# Miscellaneous
+.DS_Store
+db.sqlite3
+*.log
+
+# Coverage
+htmlcov/
+.tox/
+.coverage
