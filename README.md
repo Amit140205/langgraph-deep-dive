@@ -20,7 +20,8 @@ A collection of practical LangGraph workflow implementations demonstrating core 
 ├── 9_chatbot.ipynb                  # Stateful chatbot with MemorySaver
 ├── 10_persistance.ipynb             # Checkpoints and time-travel
 ├── 11_fault_tolerance.ipynb         # Fault tolerance (Colab link)
-└── 14_langraph_tools.ipynb          # Tool integration — search, calculator, stock price
+├── 14_langraph_tools.ipynb          # Tool integration — search, calculator, stock price
+└── 20_langgraph_rag.ipynb           # RAG agent with PDF retrieval and FAISS
 ```
 
 ---
@@ -35,7 +36,7 @@ A collection of practical LangGraph workflow implementations demonstrating core 
 ### Installation
 
 ```bash
-pip install langgraph langchain-openai langchain-community python-dotenv pydantic requests
+pip install langgraph langchain-openai langchain-community python-dotenv pydantic requests faiss-cpu pypdf langchain-text-splitters
 ```
 
 ### Environment Setup
@@ -180,16 +181,30 @@ Demonstrates two graph patterns:
 
 ---
 
+### `20_langgraph_rag.ipynb`
+A Retrieval-Augmented Generation (RAG) agent that answers questions from a PDF document:
+1. Loads and chunks a PDF using `PyPDFLoader` and `RecursiveCharacterTextSplitter`
+2. Embeds chunks with `OpenAIEmbeddings` and stores them in a `FAISS` vector store
+3. Exposes retrieval as a `@tool` that the LLM can call on demand
+4. Routes through `ToolNode` and loops back to the LLM for a natural language answer
+
+**Concepts:** `PyPDFLoader`, `FAISS`, `OpenAIEmbeddings`, RAG pattern, `ToolNode`, `tools_condition`
+
+---
+
 ## 📦 Dependencies
 
 | Package | Purpose |
 |--------|---------|
 | `langgraph` | Core workflow framework |
 | `langchain-openai` | GPT model integration |
-| `langchain-community` | DuckDuckGo search tool |
+| `langchain-community` | DuckDuckGo search, PyPDFLoader, FAISS |
 | `langchain-core` | Messages, tools, base classes |
+| `langchain-text-splitters` | Document chunking |
 | `python-dotenv` | Environment variable loading |
 | `pydantic` | Structured output schemas |
 | `requests` | HTTP calls for stock price API |
+| `faiss-cpu` | Vector similarity search |
+| `pypdf` | PDF parsing |
 
 ---
