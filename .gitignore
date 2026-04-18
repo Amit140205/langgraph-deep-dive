@@ -9,6 +9,9 @@ venv/
 .env
 12_chatbot_ui/
 13 LangSmith/
+19 chatbot_mcp/
+21 Human In The Loop/
+Amit-Resume.pdf
 
 # Distribution / packaging
 build/
